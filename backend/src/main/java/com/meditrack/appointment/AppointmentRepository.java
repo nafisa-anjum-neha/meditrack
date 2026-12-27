@@ -16,6 +16,9 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
      * Role-scoped listing: pass the caller's id for PATIENT/DOCTOR scope, or
      * both null (admin) for the unscoped view. Slot association is joined for
      * time-range filtering and loaded lazily afterwards inside the transaction.
+     * {@code from}/{@code to} are always non-null (service substitutes
+     * EPOCH/9999 bounds): a {@code (? is null)} occurrence of a timestamp
+     * parameter has no type context and PostgreSQL rejects the statement.
      */
     @Query("""
             select a from Appointment a
@@ -23,8 +26,8 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
             where (:patientId is null or a.patientId = :patientId)
               and (:doctorId is null or a.doctorId = :doctorId)
               and (:status is null or a.status = :status)
-              and (:from is null or s.startTime >= :from)
-              and (:to is null or s.startTime <= :to)
+              and s.startTime >= :from
+              and s.startTime <= :to
             order by s.startTime desc
             """)
     Page<Appointment> search(

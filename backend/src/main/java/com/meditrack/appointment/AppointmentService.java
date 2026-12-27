@@ -131,6 +131,15 @@ public class AppointmentService {
             case ADMIN -> { /* unscoped */ }
             default -> throw ApiException.forbidden("Appointments are not available for this role");
         }
+        // Default unbounded range instead of passing null Instants: PostgreSQL
+        // cannot infer the type of a null timestamp parameter ("could not
+        // determine data type of parameter") in the optional-filter JPQL.
+        if (from == null) {
+            from = Instant.EPOCH;
+        }
+        if (to == null) {
+            to = Instant.parse("9999-12-31T23:59:59Z");
+        }
         var result = appointmentRepository.search(patientId, doctorId, status, from, to,
                 PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 100)));
         Map<UUID, String> names = new HashMap<>();

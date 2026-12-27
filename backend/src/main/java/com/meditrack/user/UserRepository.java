@@ -39,9 +39,9 @@ public interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificat
     @Query("""
             select u from User u
             where (:search is null
-                   or lower(u.email) like lower(concat('%', :search, '%'))
-                   or lower(u.firstName) like lower(concat('%', :search, '%'))
-                   or lower(u.lastName) like lower(concat('%', :search, '%')))
+                   or lower(u.email) like lower(concat('%', cast(:search as string), '%'))
+                   or lower(u.firstName) like lower(concat('%', cast(:search as string), '%'))
+                   or lower(u.lastName) like lower(concat('%', cast(:search as string), '%')))
               and (:status is null or u.status = :status)
               and (:role is null or u.role = :role)
             order by u.createdAt desc

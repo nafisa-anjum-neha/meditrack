@@ -17,8 +17,8 @@ public interface MedicalRecordRepository extends JpaRepository<MedicalRecord, UU
               and (:patientId is null or r.patientId = :patientId)
               and (:category is null or r.category = :category)
               and (:search is null
-                   or lower(r.title) like lower(concat('%', :search, '%'))
-                   or lower(r.description) like lower(concat('%', :search, '%')))
+                   or lower(r.title) like lower(concat('%', cast(:search as string), '%'))
+                   or lower(r.description) like lower(concat('%', cast(:search as string), '%')))
             order by r.createdAt desc
             """)
     Page<MedicalRecord> search(

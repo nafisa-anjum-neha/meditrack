@@ -19,12 +19,12 @@ public interface DoctorProfileRepository extends JpaRepository<DoctorProfile, UU
             where u.status = com.meditrack.user.AccountStatus.ACTIVE
               and u.verificationStatus = com.meditrack.user.VerificationStatus.APPROVED
               and (:search is null
-                   or lower(d.specialization) like lower(concat('%', :search, '%'))
-                   or lower(u.firstName) like lower(concat('%', :search, '%'))
-                   or lower(u.lastName) like lower(concat('%', :search, '%'))
-                   or lower(d.clinicName) like lower(concat('%', :search, '%')))
-              and (:specialization is null or lower(d.specialization) = lower(:specialization))
-              and (:city is null or lower(d.city) = lower(:city))
+                   or lower(d.specialization) like lower(concat('%', cast(:search as string), '%'))
+                   or lower(u.firstName) like lower(concat('%', cast(:search as string), '%'))
+                   or lower(u.lastName) like lower(concat('%', cast(:search as string), '%'))
+                   or lower(d.clinicName) like lower(concat('%', cast(:search as string), '%')))
+              and (:specialization is null or lower(d.specialization) = lower(cast(:specialization as string)))
+              and (:city is null or lower(d.city) = lower(cast(:city as string)))
             order by d.specialization, u.lastName
             """)
     Page<DoctorSearchRow> search(

@@ -15,8 +15,8 @@ public interface DiagnosticTestRepository extends JpaRepository<DiagnosticTest, 
               and (:includeInactive = true or t.active = true)
               and (:categoryId is null or t.categoryId = :categoryId)
               and (:search is null
-                   or lower(t.name) like lower(concat('%', :search, '%'))
-                   or lower(t.code) like lower(concat('%', :search, '%')))
+                   or lower(t.name) like lower(concat('%', cast(:search as string), '%'))
+                   or lower(t.code) like lower(concat('%', cast(:search as string), '%')))
             order by t.name
             """)
     List<DiagnosticTest> search(
