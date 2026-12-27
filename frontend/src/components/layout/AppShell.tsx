@@ -9,7 +9,7 @@ export function AppShell() {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       <Sidebar mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
       <div className="flex min-h-screen flex-col lg:pl-64">
         <Topbar onMenuClick={() => setMobileOpen(true)} />
@@ -28,7 +28,7 @@ export function AppShell() {
             </Suspense>
           </div>
         </main>
-        <footer className="border-t border-border px-6 py-4 text-center text-xs text-muted-foreground">
+        <footer className="border-t border-border bg-background/55 px-6 py-4 text-center text-xs text-muted-foreground backdrop-blur-sm">
           © {new Date().getFullYear()} MediTrack · Healthcare, simplified
         </footer>
       </div>

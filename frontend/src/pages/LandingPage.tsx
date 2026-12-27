@@ -88,9 +88,9 @@ function reveal(delay = 0) {
 
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen text-foreground">
       {/* Nav */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/70 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Logo />
           <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground md:flex">
@@ -157,7 +157,7 @@ export function LandingPage() {
               { value: "<15m", label: "token lifetime" },
               { value: "24/7", label: "live notifications" },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-2xl border border-border bg-card p-4">
+              <div key={stat.label} className="rounded-2xl border border-border bg-card/82 p-4 backdrop-blur-sm">
                 <p className="text-xl font-semibold tracking-tight text-brand-600 dark:text-brand-400">
                   {stat.value}
                 </p>
@@ -185,7 +185,7 @@ export function LandingPage() {
               <motion.div
                 key={feature.title}
                 {...reveal((i % 3) * 0.06)}
-                className="group rounded-2xl border border-border bg-card p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-500/5"
+                className="group rounded-2xl border border-border bg-card/82 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-500/5"
               >
                 <div className="flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-white dark:bg-brand-950/60 dark:text-brand-300">
                   <Icon className="size-5" />
@@ -208,7 +208,7 @@ export function LandingPage() {
           </motion.h2>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {STEPS.map((item, i) => (
-              <motion.div key={item.step} {...reveal(i * 0.08)} className="relative rounded-2xl border border-border bg-card p-6">
+              <motion.div key={item.step} {...reveal(i * 0.08)} className="relative rounded-2xl border border-border bg-card/82 p-6 backdrop-blur-sm">
                 <span className="text-xs font-semibold tracking-widest text-brand-600 dark:text-brand-400">
                   {item.step}
                 </span>
@@ -232,7 +232,7 @@ export function LandingPage() {
           {ROLES.map((role, i) => {
             const Icon = role.icon;
             return (
-              <motion.div key={role.title} {...reveal(i * 0.08)} className="flex flex-col rounded-2xl border border-border bg-card p-7">
+              <motion.div key={role.title} {...reveal(i * 0.08)} className="flex flex-col rounded-2xl border border-border bg-card/82 p-7 backdrop-blur-sm">
                 <div className="flex size-11 items-center justify-center rounded-xl bg-slate-900 text-white dark:bg-brand-500">
                   <Icon className="size-5" />
                 </div>
@@ -284,7 +284,7 @@ export function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border">
+      <footer className="border-t border-border bg-background/55 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
           <Logo />
           <p className="text-xs text-muted-foreground">

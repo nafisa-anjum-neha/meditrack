@@ -92,6 +92,33 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  /* Global fixed background image visible across every page and tab */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to bottom, rgba(248, 250, 252, 0.64), rgba(248, 250, 252, 0.7)),
+      url("/clinic-bg.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .dark body::before {
+    background-image:
+      linear-gradient(to bottom, rgba(2, 6, 23, 0.78), rgba(2, 6, 23, 0.84)),
+      url("/clinic-bg.jpg");
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
   }
 
   ::selection {

@@ -153,7 +153,7 @@ const SettingsPage = lazy(() =>
 /** Full-screen splash shown while the auth session is being restored. */
 function BootSplash() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4">
       <Logo />
       <p className="text-sm text-muted-foreground">Restoring your session…</p>
     </div>
@@ -203,7 +203,7 @@ export function AppRoutes() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="flex min-h-screen items-center justify-center">
           <Logo />
         </div>
       }

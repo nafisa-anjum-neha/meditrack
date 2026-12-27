@@ -12,9 +12,9 @@ interface AuthLayoutProps {
 /** Split-screen shell for the public auth pages. */
 export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProps) {
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex min-h-screen">
       {/* Brand panel */}
-      <aside className="relative hidden w-[44%] shrink-0 overflow-hidden bg-slate-950 lg:block dark:bg-slate-900">
+      <aside className="relative hidden w-[44%] shrink-0 overflow-hidden bg-slate-950/75 backdrop-blur-[2px] lg:block dark:bg-slate-900/80">
         <div
           aria-hidden
           className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(13,148,136,0.35),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(16,185,129,0.22),transparent_50%)]"
@@ -51,7 +51,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           <Logo to="/" />
         </div>
         <div className="flex flex-1 items-center justify-center px-6 py-10">
-          <div className="w-full max-w-md">
+          <div className="w-full max-w-md rounded-2xl border border-border bg-card/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
             <div className="mb-7">
               <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
               {subtitle && <p className="mt-1.5 text-sm text-muted-foreground">{subtitle}</p>}

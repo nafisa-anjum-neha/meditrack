@@ -9,7 +9,7 @@ export function NotFoundPage() {
   const { user } = useAuth();
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-6 py-16 text-center">
+    <div className="flex min-h-screen flex-col items-center justify-center px-6 py-16 text-center">
       <Logo />
       <div className="mt-10 flex size-16 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-300">
         <Compass className="size-8" />
