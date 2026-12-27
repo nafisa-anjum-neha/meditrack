@@ -6,6 +6,7 @@ import { ArrowRight, MailCheck } from "lucide-react";
 import { useRegister } from "../../hooks/useAuth";
 import { applyApiErrors } from "../../lib/auth";
 import { errorMessage } from "../../lib/api";
+import { BD_CITIES, BD_PHONE_PLACEHOLDER } from "../../lib/bd";
 import {
   registerResolver,
   type CenterSectionValues,
@@ -144,6 +145,11 @@ export function RegisterPage() {
       }
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <datalist id="bd-cities">
+          {BD_CITIES.map((c) => (
+            <option key={c} value={c} />
+          ))}
+        </datalist>
         <Tabs value={role} onValueChange={(value) => setRole(value as typeof role)}>
           <TabsList className="grid w-full grid-cols-3">
             {ROLE_TABS.map((tab) => (
@@ -171,7 +177,7 @@ export function RegisterPage() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField htmlFor="phone" label="Phone" error={errors.phone?.message} required>
-            <Input id="phone" type="tel" autoComplete="tel" placeholder="+1 555 000 1234" {...register("phone")} />
+            <Input id="phone" type="tel" autoComplete="tel" placeholder={BD_PHONE_PLACEHOLDER} {...register("phone")} />
           </FormField>
           <FormField
             htmlFor="password"
@@ -260,7 +266,7 @@ export function RegisterPage() {
                 <Input
                   id="patient.emergencyContactPhone"
                   type="tel"
-                  placeholder="+1 555 000 1234"
+                  placeholder={BD_PHONE_PLACEHOLDER}
                   {...register("patient.emergencyContactPhone")}
                 />
               </FormField>
@@ -327,7 +333,7 @@ export function RegisterPage() {
               </FormField>
               <FormField
                 htmlFor="doctor.consultationFee"
-                label="Consultation fee (USD)"
+                label="Consultation fee (BDT)"
                 error={errors.doctor?.consultationFee?.message}
                 required
               >
@@ -355,7 +361,7 @@ export function RegisterPage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <FormField htmlFor="doctor.city" label="City" error={errors.doctor?.city?.message}>
-                <Input id="doctor.city" placeholder="Springfield" {...register("doctor.city")} />
+                <Input id="doctor.city" placeholder="Dhaka" list="bd-cities" {...register("doctor.city")} />
               </FormField>
               <FormField htmlFor="doctor.address" label="Address" error={errors.doctor?.address?.message}>
                 <Input id="doctor.address" placeholder="Street, city" {...register("doctor.address")} />
@@ -392,7 +398,7 @@ export function RegisterPage() {
                 <Input id="center.licenseNumber" placeholder="LAB-98765" {...register("center.licenseNumber")} />
               </FormField>
               <FormField htmlFor="center.city" label="City" error={errors.center?.city?.message}>
-                <Input id="center.city" placeholder="Springfield" {...register("center.city")} />
+                <Input id="center.city" placeholder="Dhaka" list="bd-cities" {...register("center.city")} />
               </FormField>
             </div>
             <FormField htmlFor="center.address" label="Address" error={errors.center?.address?.message}>

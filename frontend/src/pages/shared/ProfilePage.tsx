@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { useAuth, applyApiErrors } from "../../lib/auth";
 import { errorMessage } from "../../lib/api";
+import { BD_PHONE_PLACEHOLDER } from "../../lib/bd";
 import {
   centerProfileResolver,
   doctorProfileResolver,
@@ -95,7 +96,7 @@ function PatientEditor({ initial, userFirst, userLast, userPhone }: { initial: P
           <Input id="p-last" {...register("lastName")} />
         </FormField>
         <FormField htmlFor="p-phone" label="Phone" error={errors.phone?.message} required>
-          <Input id="p-phone" type="tel" {...register("phone")} />
+          <Input id="p-phone" type="tel" placeholder={BD_PHONE_PLACEHOLDER} {...register("phone")} />
         </FormField>
         <FormField htmlFor="p-dob" label="Date of birth" error={errors.dateOfBirth?.message}>
           <Input id="p-dob" type="date" {...register("dateOfBirth")} />
@@ -132,7 +133,7 @@ function PatientEditor({ initial, userFirst, userLast, userPhone }: { initial: P
           <Input id="p-ec-name" {...register("emergencyContactName")} />
         </FormField>
         <FormField htmlFor="p-ec-phone" label="Emergency phone" error={errors.emergencyContactPhone?.message}>
-          <Input id="p-ec-phone" type="tel" {...register("emergencyContactPhone")} />
+          <Input id="p-ec-phone" type="tel" placeholder={BD_PHONE_PLACEHOLDER} {...register("emergencyContactPhone")} />
         </FormField>
       </div>
       <FormField htmlFor="p-allergies" label="Allergies" error={errors.allergies?.message}>
@@ -201,7 +202,7 @@ function DoctorEditor({ initial, userFirst, userLast, userPhone }: { initial: Do
           <Input id="d-last" {...register("lastName")} />
         </FormField>
         <FormField htmlFor="d-phone" label="Phone" error={errors.phone?.message} required>
-          <Input id="d-phone" type="tel" {...register("phone")} />
+          <Input id="d-phone" type="tel" placeholder={BD_PHONE_PLACEHOLDER} {...register("phone")} />
         </FormField>
         <FormField htmlFor="d-spec" label="Specialization" error={errors.specialization?.message} required>
           <Input id="d-spec" {...register("specialization")} />
@@ -215,7 +216,7 @@ function DoctorEditor({ initial, userFirst, userLast, userPhone }: { initial: Do
         <FormField htmlFor="d-license" label="License number" error={errors.licenseNumber?.message} required>
           <Input id="d-license" {...register("licenseNumber")} />
         </FormField>
-        <FormField htmlFor="d-fee" label="Consultation fee (USD)" error={errors.consultationFee?.message} required>
+        <FormField htmlFor="d-fee" label="Consultation fee (BDT)" error={errors.consultationFee?.message} required>
           <Input id="d-fee" type="number" min={0} step="0.01" {...register("consultationFee")} />
         </FormField>
         <FormField htmlFor="d-clinic" label="Clinic name" error={errors.clinicName?.message}>
@@ -285,7 +286,7 @@ function CenterEditor({ initial }: { initial: CenterProfile }) {
           <Input id="c-license" {...register("licenseNumber")} />
         </FormField>
         <FormField htmlFor="c-phone" label="Phone" error={errors.phone?.message} required>
-          <Input id="c-phone" type="tel" {...register("phone")} />
+          <Input id="c-phone" type="tel" placeholder={BD_PHONE_PLACEHOLDER} {...register("phone")} />
         </FormField>
         <FormField htmlFor="c-city" label="City" error={errors.city?.message}>
           <Input id="c-city" {...register("city")} />

@@ -79,4 +79,4 @@ app:
   seed:
     enabled: ${SEED_ENABLED:true}
   appointment:
-    time-zone: ${APP_TZ:UTC}
+    time-zone: ${APP_TZ:Asia/Dhaka}

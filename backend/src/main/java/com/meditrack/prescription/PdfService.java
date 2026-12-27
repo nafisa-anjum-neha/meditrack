@@ -31,7 +31,7 @@ public class PdfService {
     private static final Color LINE = new Color(226, 232, 240);
     private static final Color HEADER_BG = new Color(240, 253, 250);
     private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ofPattern("MMM d, yyyy")
-            .withZone(ZoneId.of("UTC"));
+            .withZone(ZoneId.of("Asia/Dhaka"));
 
     public byte[] prescriptionPdf(PrescriptionDtos.PrescriptionDto dto) {
         try (PDDocument document = new PDDocument()) {

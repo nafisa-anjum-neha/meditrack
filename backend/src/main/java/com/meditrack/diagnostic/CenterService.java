@@ -249,7 +249,7 @@ public class CenterService {
     @Transactional(readOnly = true)
     public List<SlotDto> mySlots(java.time.LocalDate date, SlotStatus status) {
         DiagnosticCenter center = requireOwn();
-        ZoneId zone = ZoneId.of("UTC");
+        ZoneId zone = ZoneId.of("Asia/Dhaka");
         java.time.Instant from;
         java.time.Instant to;
         if (date != null) {
@@ -367,7 +367,7 @@ public class CenterService {
         Map<UUID, DiagnosticTest> testsById = testRepository.search(centerId, true, null, null).stream()
                 .collect(Collectors.toMap(DiagnosticTest::getId, t -> t, (a, b) -> a));
 
-        ZoneId zone = ZoneId.of("UTC");
+        ZoneId zone = ZoneId.of("Asia/Dhaka");
         YearMonth current = YearMonth.now(zone);
         Map<YearMonth, long[]> monthly = new LinkedHashMap<>(); // [bookings, revenue cents]
         for (int i = 5; i >= 0; i--) {

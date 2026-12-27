@@ -19,6 +19,7 @@ import {
 } from "../../components/ui/select";
 import { Pagination } from "../../components/ui/pagination";
 import { formatCurrency } from "../../lib/format";
+import { BD_CITIES } from "../../lib/bd";
 import { cn } from "../../lib/utils";
 
 const ALL = "__all__";
@@ -95,10 +96,16 @@ export function FindDoctorsPage() {
           <Label htmlFor="doctor-city">City</Label>
           <Input
             id="doctor-city"
-            placeholder="Any city"
+            placeholder="e.g. Dhaka"
+            list="bd-cities"
             value={city}
             onChange={(e) => setCity(e.target.value)}
           />
+          <datalist id="bd-cities">
+            {BD_CITIES.map((c) => (
+              <option key={c} value={c} />
+            ))}
+          </datalist>
         </div>
         <div className="flex items-end">
           <Button

@@ -11,6 +11,7 @@ import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
 import { CardGridSkeleton } from "../../components/ui/skeleton";
 import { Pagination } from "../../components/ui/pagination";
+import { BD_CITIES } from "../../lib/bd";
 
 function debounceValue(value: string, delay = 350): string {
   const [debounced, setDebounced] = useState(value);
@@ -64,10 +65,16 @@ export function CentersPage() {
           <Label htmlFor="center-city">City</Label>
           <Input
             id="center-city"
-            placeholder="Any city"
+            placeholder="e.g. Dhaka"
+            list="bd-cities"
             value={city}
             onChange={(e) => setCity(e.target.value)}
           />
+          <datalist id="bd-cities">
+            {BD_CITIES.map((c) => (
+              <option key={c} value={c} />
+            ))}
+          </datalist>
         </div>
         <div className="flex items-end">
           <Button

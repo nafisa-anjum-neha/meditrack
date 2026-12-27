@@ -141,7 +141,7 @@ public class DoctorService {
         Instant from;
         Instant to;
         if (date != null) {
-            ZoneId zone = ZoneId.of("UTC");
+            ZoneId zone = ZoneId.of("Asia/Dhaka");
             from = date.atStartOfDay(zone).toInstant();
             to = date.plusDays(1).atStartOfDay(zone).toInstant();
         } else {
@@ -168,7 +168,7 @@ public class DoctorService {
     @Transactional(readOnly = true)
     public DoctorDashboard dashboard() {
         UUID doctorId = SecurityUtils.currentUserId();
-        ZoneId zone = ZoneId.of("UTC");
+        ZoneId zone = ZoneId.of("Asia/Dhaka");
         LocalDate today = LocalDate.now(zone);
         Instant dayStart = today.atStartOfDay(zone).toInstant();
         Instant dayEnd = today.plusDays(1).atStartOfDay(zone).toInstant();

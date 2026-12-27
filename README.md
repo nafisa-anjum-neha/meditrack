@@ -13,6 +13,7 @@ whole platform.
 | Database | PostgreSQL 17 (Flyway migrations) |
 | Cache / limits | Redis 7 (rate limiting) |
 | Object storage | S3-compatible storage via MinIO Java SDK (medical records, lab reports); dev server is RustFS — MinIO's public images were withdrawn from Docker Hub in Sep 2026 |
+| Localization | Bangladesh: BDT (৳) currency, `Asia/Dhaka` timezone, `+880` phone numbers, Bangladeshi cities |
 | Email (dev) | Mailpit (outbox + inbox at http://localhost:8025) |
 
 ## Repository layout

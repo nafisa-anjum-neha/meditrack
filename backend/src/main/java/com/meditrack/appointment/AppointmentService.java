@@ -48,17 +48,19 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class AppointmentService {
 
-    private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("MMM d, yyyy HH:mm 'UTC'")
-            .withZone(ZoneId.of("UTC"));
-
     private final AppointmentRepository appointmentRepository;
     private final AvailabilitySlotRepository slotRepository;
     private final UserRepository userRepository;
     private final DoctorProfileRepository doctorProfileRepository;
     private final NotificationService notificationService;
     private final AuditService auditService;
-    @SuppressWarnings("unused")
     private final AppProperties properties;
+
+    /** Notification timestamps in the configured zone (default Asia/Dhaka). */
+    private DateTimeFormatter timeFmt() {
+        return DateTimeFormatter.ofPattern("MMM d, yyyy HH:mm 'Dhaka time'")
+                .withZone(ZoneId.of(properties.appointment().timeZone()));
+    }
 
     // ---------------------------------------------------------------- booking
 
@@ -105,7 +107,7 @@ public class AppointmentService {
 
         String patientName = userRepository.findById(caller.id())
                 .map(User::fullName).orElse("A patient");
-        String start = TIME_FMT.format(slot.getStartTime());
+        String start = timeFmt().format(slot.getStartTime());
         notificationService.notify(doctor.getId(), NotificationType.APPOINTMENT_BOOKED,
                 "New appointment booked",
                 patientName + " booked an appointment for " + start + ".", "/app/appointments");
@@ -179,7 +181,7 @@ public class AppointmentService {
             appointment.getSlot().setStatus(SlotStatus.AVAILABLE);
         }
 
-        String start = TIME_FMT.format(appointment.getSlot().getStartTime());
+        String start = timeFmt().format(appointment.getSlot().getStartTime());
         String patientMsg = switch (target) {
             case COMPLETED -> "Your appointment on " + start + " was marked completed.";
             case NO_SHOW -> "Your appointment on " + start + " was marked as a no-show.";
@@ -237,7 +239,7 @@ public class AppointmentService {
         newSlot.setStatus(SlotStatus.BOOKED);
         appointment.setSlot(newSlot);
 
-        String start = TIME_FMT.format(newSlot.getStartTime());
+        String start = timeFmt().format(newSlot.getStartTime());
         notificationService.notify(appointment.getPatientId(), NotificationType.SYSTEM,
                 "Appointment rescheduled", "Your appointment was moved to " + start + ".", "/app/appointments");
         notificationService.notify(appointment.getDoctorId(), NotificationType.SYSTEM,

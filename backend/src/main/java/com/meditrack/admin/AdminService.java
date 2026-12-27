@@ -23,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.ZoneOffset;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -116,10 +116,10 @@ public class AdminService {
 
     @Transactional(readOnly = true)
     public Overview overview() {
-        LocalDate today = LocalDate.now(ZoneOffset.UTC);
-        Instant dayStart = today.atStartOfDay().toInstant(ZoneOffset.UTC);
-        Instant dayEnd = today.plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC);
-        Instant monthStart = today.withDayOfMonth(1).atStartOfDay().toInstant(ZoneOffset.UTC);
+        LocalDate today = LocalDate.now(ZoneId.of("Asia/Dhaka"));
+        Instant dayStart = today.atStartOfDay(ZoneId.of("Asia/Dhaka")).toInstant();
+        Instant dayEnd = today.plusDays(1).atStartOfDay(ZoneId.of("Asia/Dhaka")).toInstant();
+        Instant monthStart = today.withDayOfMonth(1).atStartOfDay(ZoneId.of("Asia/Dhaka")).toInstant();
         Instant now = Instant.now();
 
         Map<String, Long> byRole = new LinkedHashMap<>();
@@ -161,17 +161,17 @@ public class AdminService {
     @Transactional(readOnly = true)
     public List<DayStat> bookingsTimeseries(int days) {
         int n = Math.max(1, Math.min(days, 365));
-        LocalDate from = LocalDate.now(ZoneOffset.UTC).minusDays(n - 1L);
+        LocalDate from = LocalDate.now(ZoneId.of("Asia/Dhaka")).minusDays(n - 1L);
 
         Map<String, Long> appts = appointmentRepository.countAppointmentsByDay(
-                        from.atStartOfDay().toInstant(ZoneOffset.UTC))
+                        from.atStartOfDay(ZoneId.of("Asia/Dhaka")).toInstant())
                 .stream().collect(Collectors.toMap(r -> (String) r[0], r -> (Long) r[1]));
         Map<String, Long> tests = testBookingRepository.countBookingsByDay(
-                        from.atStartOfDay().toInstant(ZoneOffset.UTC))
+                        from.atStartOfDay(ZoneId.of("Asia/Dhaka")).toInstant())
                 .stream().collect(Collectors.toMap(r -> (String) r[0], r -> (Long) r[1]));
 
         List<DayStat> out = new ArrayList<>(n);
-        for (LocalDate d = from; !d.isAfter(LocalDate.now(ZoneOffset.UTC)); d = d.plusDays(1)) {
+        for (LocalDate d = from; !d.isAfter(LocalDate.now(ZoneId.of("Asia/Dhaka"))); d = d.plusDays(1)) {
             String key = d.toString();
             out.add(new DayStat(key, appts.getOrDefault(key, 0L), tests.getOrDefault(key, 0L)));
         }

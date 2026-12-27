@@ -20,8 +20,8 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class AppointmentReminderScheduler {
 
-    private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("MMM d, yyyy HH:mm 'UTC'")
-            .withZone(ZoneId.of("UTC"));
+    private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("MMM d, yyyy HH:mm 'Dhaka time'")
+            .withZone(ZoneId.of("Asia/Dhaka"));
 
     private final AppointmentRepository appointmentRepository;
     private final NotificationService notificationService;

@@ -1,15 +1,17 @@
 import type { Slot } from "../types/api";
+import { BD_CURRENCY, BD_LOCALE, BD_TIME_ZONE } from "./bd";
 
-/* ---------------- date & time ---------------- */
+/* ---------------- date & time (Bangladesh: en-BD, Asia/Dhaka) ---------------- */
 
 export function formatDate(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return value;
-  return d.toLocaleDateString(undefined, {
+  return d.toLocaleDateString(BD_LOCALE, {
     year: "numeric",
     month: "short",
     day: "numeric",
+    timeZone: BD_TIME_ZONE,
   });
 }
 
@@ -17,12 +19,13 @@ export function formatDateTime(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return value;
-  return d.toLocaleString(undefined, {
+  return d.toLocaleString(BD_LOCALE, {
     year: "numeric",
     month: "short",
     day: "numeric",
     hour: "numeric",
     minute: "2-digit",
+    timeZone: BD_TIME_ZONE,
   });
 }
 
@@ -30,7 +33,7 @@ export function formatTime(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return value;
-  return d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  return d.toLocaleTimeString(BD_LOCALE, { hour: "numeric", minute: "2-digit", timeZone: BD_TIME_ZONE });
 }
 
 export function formatDateTimeRange(start?: string | null, end?: string | null): string {
@@ -52,7 +55,7 @@ export function formatRelative(value?: string | null): string {
   const diff = Date.now() - d.getTime();
   const abs = Math.abs(diff);
   const minutes = Math.round(abs / 60_000);
-  const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+  const rtf = new Intl.RelativeTimeFormat(BD_LOCALE, { numeric: "auto" });
   if (minutes < 1) return rtf.format(diff > 0 ? -0 : 0, "minute");
   if (minutes < 60) return rtf.format(diff > 0 ? -minutes : minutes, "minute");
   const hours = Math.round(minutes / 60);
@@ -81,10 +84,11 @@ export function addDaysIsoDate(days: number): string {
 
 /* ---------------- currency ---------------- */
 
-const currencyFormatter = new Intl.NumberFormat(undefined, {
+const currencyFormatter = new Intl.NumberFormat(BD_LOCALE, {
   style: "currency",
-  currency: "USD",
-  minimumFractionDigits: 2,
+  currency: BD_CURRENCY,
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
 });
 
 export function formatCurrency(value?: number | null): string {

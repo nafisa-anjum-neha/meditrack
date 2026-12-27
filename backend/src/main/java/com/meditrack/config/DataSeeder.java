@@ -49,47 +49,47 @@ public class DataSeeder implements CommandLineRunner {
         }
 
         User admin = createUser("admin@meditrack.local", "Admin@123", "Platform", "Admin",
-                Role.ADMIN, VerificationStatus.APPROVED);
+                Role.ADMIN, VerificationStatus.APPROVED, null);
 
-        User patient = createUser("patient@meditrack.local", "Patient@123", "Asha", "Patient",
-                Role.PATIENT, null);
+        User patient = createUser("patient@meditrack.local", "Patient@123", "Ayesha", "Rahman",
+                Role.PATIENT, null, "+8801712345678");
         patientProfileRepository.save(PatientProfile.builder()
                 .userId(patient.getId())
                 .dateOfBirth(LocalDate.of(1992, 4, 17))
                 .gender(Gender.FEMALE)
                 .bloodGroup("O+")
-                .address("21 Marine Drive")
+                .address("House 12, Road 5, Dhanmondi, Dhaka 1205")
                 .allergies("Penicillin")
                 .medicalHistory("Asthma (controlled)")
-                .emergencyContactName("Ravi Patient")
-                .emergencyContactPhone("+91-90000-00002")
+                .emergencyContactName("Tanvir Rahman")
+                .emergencyContactPhone("+8801812345678")
                 .build());
 
-        User doctor = createUser("doctor@meditrack.local", "Doctor@123", "Arjun", "Doctor",
-                Role.DOCTOR, VerificationStatus.APPROVED);
+        User doctor = createUser("doctor@meditrack.local", "Doctor@123", "Arif", "Hossain",
+                Role.DOCTOR, VerificationStatus.APPROVED, "+8801912345678");
         doctorProfileRepository.save(DoctorProfile.builder()
                 .userId(doctor.getId())
                 .specialization("Cardiology")
-                .qualifications("MD, DM (Cardiology)")
+                .qualifications("MBBS, MD (Cardiology), BSMMU")
                 .experienceYears(12)
-                .licenseNumber("MED-12345")
-                .clinicName("City Heart Clinic")
-                .address("14 Link Road")
-                .city("Mumbai")
-                .consultationFee(new BigDecimal("800.00"))
-                .bio("Senior consultant cardiologist with 12 years of experience.")
+                .licenseNumber("BMDC A-12345")
+                .clinicName("City Heart Clinic, Uttara")
+                .address("House 8, Road 13, Sector 6, Uttara, Dhaka")
+                .city("Dhaka")
+                .consultationFee(new BigDecimal("1500.00"))
+                .bio("Senior consultant cardiologist with 12 years of experience in Dhaka.")
                 .build());
 
         User center = createUser("center@meditrack.local", "Center@123", "Metro", "Diagnostics",
-                Role.CENTER, VerificationStatus.APPROVED);
+                Role.CENTER, VerificationStatus.APPROVED, "+8801700000004");
         centerRepository.save(DiagnosticCenter.builder()
                 .userId(center.getId())
                 .centerName("Metro Diagnostics")
-                .licenseNumber("LAB-67890")
-                .description("NABL accredited multi-specialty diagnostic lab.")
-                .address("3 Industrial Estate")
-                .city("Mumbai")
-                .phone("+91-90000-00004")
+                .licenseNumber("LAB-2024-67890")
+                .description("Accredited multi-specialty diagnostic laboratory in Dhaka.")
+                .address("Plot 3, Mirpur Road, Dhaka 1207")
+                .city("Dhaka")
+                .phone("+8801700000004")
                 .build());
 
         log.info("Seeded demo users: admin@meditrack.local, patient@meditrack.local, "
@@ -97,12 +97,13 @@ public class DataSeeder implements CommandLineRunner {
     }
 
     private User createUser(String email, String password, String firstName, String lastName,
-                            Role role, VerificationStatus verificationStatus) {
+                            Role role, VerificationStatus verificationStatus, String phone) {
         return userRepository.save(User.builder()
                 .email(email)
                 .passwordHash(passwordEncoder.encode(password))
                 .firstName(firstName)
                 .lastName(lastName)
+                .phone(phone)
                 .role(role)
                 .status(AccountStatus.ACTIVE)
                 .emailVerified(role == Role.PATIENT || role == Role.ADMIN)
