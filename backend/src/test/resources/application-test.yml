@@ -1,0 +1,13 @@
+app:
+  rate-limit:
+    enabled: false
+  email:
+    enabled: false
+  seed:
+    enabled: false
+
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379

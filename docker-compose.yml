@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: meditrack-postgres
+    environment:
+      POSTGRES_USER: meditrack
+      POSTGRES_PASSWORD: meditrack
+      POSTGRES_DB: meditrack
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U meditrack -d meditrack"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: meditrack-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # S3-compatible object storage. NOTE: MinIO's public container images were
+  # withdrawn from Docker Hub in Sep 2026, so dev uses RustFS (S3-compatible,
+  # MinIO-API compatible). The backend talks to it with the MinIO Java SDK;
+  # it auto-creates the bucket on boot (see MinioConfig).
+  storage:
+    image: rustfs/rustfs:latest
+    container_name: meditrack-storage
+    environment:
+      RUSTFS_ACCESS_KEY: meditrack
+      RUSTFS_SECRET_KEY: meditrack123
+    command: server /data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - storagedata:/data
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: meditrack-mailpit
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # Web UI
+
+volumes:
+  pgdata:
+  storagedata:
